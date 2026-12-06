@@ -46,6 +46,9 @@ configuration is necessary (the default of `zram-size = min(ram / 2, 4096)` will
 used unless overriden), but the configuration file with at least one
 section must exist.
 
+`zram-size` is in MiB, and it takes an expression evaluated by
+[fasteval](https://docs.rs/fasteval/latest/fasteval/#the-fasteval-expression-mini-language).
+
 ### Mount points
 
 ```ini
