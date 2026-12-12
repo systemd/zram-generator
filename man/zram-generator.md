@@ -58,6 +58,20 @@ If the way the device is used (e.g. the mount point or file system type) is chan
 If a device or mount point is removed from configuration, the unit should be stopped before calling `daemon-reload`.
 Otherwise, systemd will not know how to stop the unit properly.
 
+For example, to apply changed settings for `zram0`:
+
+```console
+# systemctl daemon-reload
+# systemctl restart systemd-zram-setup@zram0.service
+```
+
+To remove `zram1` from the configuration:
+
+```console
+# systemctl stop systemd-zram-setup@zram1.service
+# systemctl daemon-reload
+```
+
 ## REPORTING BUGS
 
 <https://github.com/systemd/zram-generator/issues>
