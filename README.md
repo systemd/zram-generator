@@ -106,6 +106,33 @@ To install and configure with puppet [puppet-zram_generator](https://github.com/
 Once installed and configured, the generator will be invoked by systemd early at boot,
 there is no need to do anything else.
 
+### Applying configuration changes
+
+The generator runs early at boot, so the simplest way to apply changes is to
+reboot. To apply them at runtime instead, note that the zram device is
+recreated: pages are moved out of the compressed swap device back into memory,
+and a mounted file system is unmounted and its contents are lost.
+
+After changing or adding a device in the configuration:
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl restart systemd-zram-setup@zram0.service
+```
+
+After removing a device, stop its unit *before* reloading, otherwise systemd
+no longer knows how to stop it:
+
+```sh
+sudo systemctl stop systemd-zram-setup@zram1.service
+sudo systemctl daemon-reload
+```
+
+Adjust `zram0`/`zram1` to match the configuration. `systemctl restart
+'systemd-zram-setup@*'` recreates all configured devices (with the same data
+loss). Verify the result with `zramctl` and, for swap devices, `swapon
+--show`. See zram-generator(8) for details.
+
 ### Testing
 
 The tests require either the `zram` module to be loaded, or root to run `modprobe zram`.
